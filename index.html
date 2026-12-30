@@ -1028,7 +1028,7 @@ function vaseHead(){const g=G(null);const v=robe(g,fab('floral',0x4f86b5,3,2,.2)
 function wear(p,f,now){if(f.hum){if(!f.built)return;if(p.pr&&p.prK!==f.hat){f.h.remove(p.pr);p.pr=null;p.look0=-1;}p.prK=f.hat;}if(!p.pr){const[y,r,hz]=f.hum?f.hat:HTOP[p.ch];p.pr=G(f.h,0,0,0);p.shade=shadeModel();p.shade.position.y=.02;p.pr.add(p.shade);p.vaseM=vaseHead();p.vaseM.position.y=-.02;p.pr.add(p.vaseM);p.hatG=G(p.pr,0,y,hz??-.01);p.hatR=r;}
  if(p.look0!==p.hat){p.look0=p.hat;p.hatG.clear();if(p.hat)p.hatG.add(hatModel(p.hat-1,p.hatR));}
  p.shade.visible=p.dis===1;p.vaseM.visible=!!p.vase;p.hatG.visible=!p.dis&&!p.vase;const o=p.hatG.children[0];if(o?.userData.spin)o.userData.spin.rotation.y=now*(p.fl&2?26:p.fl&1?12:3);if(o?.userData.sway)o.userData.sway.rotation.z=sin(now*3)*.25;
- const m=voMode(p),k=(m===1&&!(rule('tiny')&&!p.vo)?.62:m===2?1.55:1)*(seeR('heads')?1.95:1);p.hk=mix(p.hk||1,k,.12);f.h.scale.x=p.hk;f.h.scale.z=p.hk;f.h.scale.y*=p.hk;
+ const m=voMode(p),k=(m===1&&!(rule('tiny')&&!p.vo)?.62:m===2?1.55:1)*(seeR('heads')?1.95:1);p.hk=mix(p.hk||1,k,.12);f.h.scale.x=p.hk;f.h.scale.z=p.hk;if(f.hum)f.h.scale.y=p.hk;else f.h.scale.y*=p.hk;
  const st=p.dis===2;if(st!==!!p.stone){p.stone=st;f.g.traverse(q=>{if(!q.isMesh||q.material.transparent)return;let u=q;while(u&&u!==p.pr&&u!==p.lampM)u=u.parent;if(u)return;if(st){q.userData.m0=q.material;q.material=T.stone;}else if(q.userData.m0)q.material=q.userData.m0;});}}
 const asObject=q=>q.dis>0&&!(q.fl&1)&&q.v<.25;
 const seeR=k=>rule(k)||UI==='tape'&&TP.rule===k;
